@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'eclipse'
+}
+
+repositories {
+    mavenCentral()
+    maven{
+        url = "https://scijava.org"
+    }
+}
+
+dependencies {
+    // Core ImageJ 1.x dependency
+    implementation 'net.imagej:ij:1.54g'
+
+    // Optional: Add ImageJ2 / SciJava dependencies if needed
+    // implementation 'net.imagej:imagej:2.15.0'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+        resources {
+            srcDirs = ['resources']
+            include '**/*.css'
+        }
+    }
+}
+
+javafx {
+    version = "24"
+    modules = ['javafx.controls', 'javafx.fxml']
+}
+
+application {
+    mainClass = 'ui'
+}
