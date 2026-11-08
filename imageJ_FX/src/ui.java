@@ -18,6 +18,8 @@ import javafx.scene.paint.Paint;
 
 public class ui extends Application{
 
+    
+
      public static void main(String[] args){
         System.out.println("das ist ein test");
         // initiates start-process
@@ -27,6 +29,7 @@ public class ui extends Application{
     @Override //overides existing func start() (Application-func) in this class (extending Application) with the following
     public void start(Stage primaryStage) throws FileNotFoundException{
         primaryStage.setTitle("GAUß_FILTER");
+        
 
         GridPane root = new GridPane(); 
         root.setStyle("-fx-background-color : #303030");

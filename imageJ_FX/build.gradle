@@ -3,7 +3,7 @@ plugins {
     id 'application'
     id 'org.openjfx.javafxplugin' version '0.1.0'
     id 'eclipse'
-    id 'org.scijava:pom-scijava' version '43.0.0'
+    //id 'org.scijava:pom-scijava' version '43.0.0'
 }
 
 repositories {
@@ -16,7 +16,7 @@ repositories {
 dependencies {
     // Core ImageJ 1.x dependency
     implementation 'net.imagej:ij:1.54g'
-
+   
     // Optional: Add ImageJ2 / SciJava dependencies if needed
     // implementation 'net.imagej:imagej:2.15.0'
 }
