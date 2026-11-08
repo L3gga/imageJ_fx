@@ -49,8 +49,7 @@ public class ui extends Application{
         Image im_or = new Image(newInput);
         ImageView viewer_1 = new ImageView(im_or);
         ImageView viewer_2 = new ImageView(im_or); // takes the original image for now
-        double viewr_cont_height = 200;
-        double viewr_cont_width = 185; 
+        
        
 
         // COLUMN constraints that set the column widths!!!
@@ -70,7 +69,7 @@ public class ui extends Application{
         }
 
          // IMAGEVIEWER_1 configurations
-        //viewer_1.setPreserveRatio(true);
+       
         viewer_1.setSmooth(true);
         VBox container_1 = new VBox(viewer_1);
         container_1.setBorder(new Border(strokes));
