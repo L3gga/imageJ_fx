@@ -14,6 +14,8 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.paint.Paint;
 
+
+
 public class ui extends Application{
 
      public static void main(String[] args){
@@ -49,8 +51,6 @@ public class ui extends Application{
         ImageView viewer_2 = new ImageView(im_or); // takes the original image for now
         double viewr_cont_height = 200;
         double viewr_cont_width = 185; 
-     
-
        
 
         // COLUMN constraints that set the column widths!!!
