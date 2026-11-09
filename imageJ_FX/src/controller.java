@@ -20,6 +20,8 @@ public class controller implements PlugInFilter{
         return DOES_ALL;
     }
 
+    // ABSTRACT METHOD : PluginFIlter
+    // implements actual filter-operation
     public void run(ImageProcessor ip){
         
     }
