@@ -14,6 +14,7 @@ public class controller implements PlugInFilter{
 
     // ABSTRACT METHOD : PluginFIlter
     // implements actual filter-operation
+    // saves filterred image temporarily in ressources, so ui can access the processed png
     public void run(ImageProcessor ip){
         
     }
