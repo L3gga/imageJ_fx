@@ -19,4 +19,8 @@ public class controller implements PlugInFilter{
         this.im = im;
         return DOES_ALL;
     }
+
+    public void run(ImageProcessor ip){
+        
+    }
 }
