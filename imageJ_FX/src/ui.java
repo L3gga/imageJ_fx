@@ -49,9 +49,10 @@ public class ui extends Application{
                             
         // loads and views original Image
         FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
+        filter = new controller("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         Image im_or = new Image(newInput);
         ImageView viewer_1 = new ImageView(im_or);
-        filter = new controller();
+        
         ImageView viewer_2 = new ImageView(im_or); // takes the original image for now
         
        
