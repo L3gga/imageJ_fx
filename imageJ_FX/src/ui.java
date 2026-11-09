@@ -1,7 +1,7 @@
 import java.awt.Color;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-
+// JAVAFX LIBRARIES
 import javafx.application.*;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,8 +13,8 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.paint.Paint;
-
-
+// IMAGEJ LIBRARIES
+import ij.ImagePlus;
 
 public class ui extends Application{
 
@@ -49,7 +49,10 @@ public class ui extends Application{
                             
         // loads and views original Image
         FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
-        filter = new controller("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
+        // Hands image to filter-controller
+        filter = new controller();
+        filter.controller("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
+        
         Image im_or = new Image(newInput);
         ImageView viewer_1 = new ImageView(im_or);
         
