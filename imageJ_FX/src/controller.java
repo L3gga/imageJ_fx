@@ -5,17 +5,15 @@ import javafx.scene.image.Image;
 import ij.io.FileSaver;
 
 
-public class controller implements PlugInFilter{
-    ImagePlus im;
-    public int setup(String args, ImagePlus im){
-        this.im = im;
-        return DOES_ALL;
+public class controller {
+    filter gauß = new filter();
+
+    public void setup_gauß(ImagePlus im){
+        
+        gauß.setup("",im );
+        gauß.run(null);
     }
 
-    // ABSTRACT METHOD : PluginFIlter
-    // implements actual filter-operation
-    // saves filterred image temporarily in ressources, so ui can access the processed png
-    public void run(ImageProcessor ip){
-        
-    }
+
+    
 }

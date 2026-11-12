@@ -52,7 +52,7 @@ public class ui extends Application{
         FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         // Hands image to filter-controller
         ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
-        controller.controller(image);
+        controller.setup_gauß(image);
         
         Image im_or = new Image(newInput);
         ImageView viewer_1 = new ImageView(im_or);

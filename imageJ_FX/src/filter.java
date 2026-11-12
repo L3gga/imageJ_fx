@@ -16,6 +16,31 @@ public class filter implements PlugInFilter {
     // implements actual filter-operation
     // saves filterred image temporarily in ressources, so ui can access the processed png
     public void run(ImageProcessor ip){
-        
+        int M = ip.getWidth();
+        int N = ip.getHeight();
+
+        double [][] H = {
+                        {0.075, 0.125, 0.075},
+                        {0.125, 0.200, 0.125},
+                        {0.075, 0.125, 0.075}};
+
+        ImageProcessor copy = ip.duplicate();
+
+        for(int u = 1; u <= M; u++){
+            for(int v = 1; v <= N; v++){
+                // sum for computation resukl
+                double sum = 0;
+                // Kernel loop for specifically a 3x3 Filter
+                for(int i = -1; i <= 1; i++){
+                    for(int j = -1; j <= 1; j++){
+                        int pix = copy.getPixel(u + i, v + j);
+                        // has to convert the Kernel-Coordinates back to Kernel-Index
+                        double coe = H[j + 1][i + 1];
+                        sum += coe * pix;
+                    }
+                }
+
+            }
+        }
     }
 }
