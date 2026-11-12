@@ -1,5 +1,6 @@
 import ij.ImagePlus;
 import ij.plugin.filter.PlugInFilter;
+import ij.process.ImageConverter;
 import ij.process.ImageProcessor;
 import javafx.scene.image.Image;
 import ij.io.FileSaver;
@@ -40,6 +41,7 @@ public class filter implements PlugInFilter {
                     }
                 }
                 int q = (int)Math.round(sum);
+
                 ip.putPixel(u, q, v);
             }
         }
@@ -47,6 +49,12 @@ public class filter implements PlugInFilter {
 
     public ImagePlus get_final_image(){
         return im;
+    }
+
+    public void grey_scale(ImagePlus im){
+        ImageConverter.setDoScaling(true); 
+        ImageConverter converter = new ImageConverter(im);
+        converter.convertToGray8();
     }
         
 }
