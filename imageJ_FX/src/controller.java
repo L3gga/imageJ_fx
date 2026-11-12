@@ -11,7 +11,8 @@ public class controller {
     public void setup_gauß(ImagePlus im){
         gauß = new filter();
         gauß.setup("",im );
-        gauß.run(null);
+        // ImagePlus has ImageProcessor obj, not the other way around!!
+        gauß.run(im.getProcessor());
     }
 
     public ImagePlus setImage(){
