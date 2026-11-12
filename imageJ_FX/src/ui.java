@@ -65,9 +65,9 @@ public class ui extends Application{
        
 
         // COLUMN constraints that set the column widths!!!
-        for(int i = 0; i <= 4; i++){
+        for(int i = 0; i <= 3; i++){
             var temp = new ColumnConstraints();
-            temp.setPercentWidth(20);
+            temp.setPercentWidth(25);
             temp.setHgrow(Priority.ALWAYS);
             root.getColumnConstraints().add(temp);
         }
@@ -75,7 +75,7 @@ public class ui extends Application{
         // ROW contraints 
         for(int j = 0; j <= 1; j++){
             var temp = new RowConstraints();
-            temp.setPercentHeight(25);
+            temp.setPercentHeight(35);
             temp.setVgrow(Priority.ALWAYS);
             root.getRowConstraints().add(temp);
         }
