@@ -14,6 +14,8 @@ public class controller {
         gauß.run(null);
     }
 
+    public
+
 
     
 }

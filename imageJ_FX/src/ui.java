@@ -53,11 +53,14 @@ public class ui extends Application{
         // Hands image to filter-controller
         ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         controller.setup_gauß(image);
-        
+        IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/voener_proc.png");
+        FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener_proc.png");
+
+
         Image im_or = new Image(newInput);
+        Image im_proc = new Image(procImage);
         ImageView viewer_1 = new ImageView(im_or);
-        
-        ImageView viewer_2 = new ImageView(im_or); // takes the original image for now
+        ImageView viewer_2 = new ImageView(im_proc);
         
        
 

@@ -39,8 +39,14 @@ public class filter implements PlugInFilter {
                         sum += coe * pix;
                     }
                 }
-
+                int q = (int)Math.round(sum);
+                ip.putPixel(u, q, v);
             }
         }
     }
+
+    public ImagePlus get_final_image(){
+        return im;
+    }
+        
 }
