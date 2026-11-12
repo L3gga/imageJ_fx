@@ -7,14 +7,14 @@ import ij.io.FileSaver;
 
 
 public class controller {
-    filter gauß;
+    smoothFilter gauß;
 
     public void setup_gauß(ImagePlus im){
-        gauß = new filter();
+        gauß = new smoothFilter();
         gauß.setup("",im );
         // ImagePlus has ImageProcessor obj, not the other way around!!
         gauß.run(im.getProcessor());
-        gauß.grey_scale(im);
+        //gauß.grey_scale(im);
 
         
     }

@@ -42,7 +42,7 @@ public class ui extends Application{
 
         // defines the image-border (is reused several times!!)
         BorderStroke strokes = new BorderStroke (
-                                Paint.valueOf("red"),
+                                Paint.valueOf("green"),
                                 BorderStrokeStyle.SOLID,
                                 rad_im,
                                 wiidth
@@ -65,17 +65,17 @@ public class ui extends Application{
        
 
         // COLUMN constraints that set the column widths!!!
-        for(int i = 0; i <= 3; i++){
+        for(int i = 0; i <= 9; i++){
             var temp = new ColumnConstraints();
-            temp.setPercentWidth(25);
+            temp.setPercentWidth(10);
             temp.setHgrow(Priority.ALWAYS);
             root.getColumnConstraints().add(temp);
         }
         
         // ROW contraints 
-        for(int j = 0; j <= 1; j++){
+        for(int j = 0; j <= 3; j++){
             var temp = new RowConstraints();
-            temp.setPercentHeight(35);
+            temp.setPercentHeight(25);
             temp.setVgrow(Priority.ALWAYS);
             root.getRowConstraints().add(temp);
         }
@@ -109,8 +109,8 @@ public class ui extends Application{
         
          // defines stackPanes children
        
-        root.add(container_1, 1, 1);
-        root.add(container_2, 3, 1);
+        root.add(container_1, 0, 1, 4,2);
+        root.add(container_2, 6, 1, 4, 2);
         //root.setGridLinesVisible(true);
         GridPane.setHgrow(container_1, Priority.ALWAYS);
         GridPane.setVgrow(container_1, Priority.ALWAYS);

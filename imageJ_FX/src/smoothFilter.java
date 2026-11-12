@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import ij.io.FileSaver;
 
 
-public class filter implements PlugInFilter {
+public class smoothFilter implements PlugInFilter {
     ImagePlus im;
     public int setup(String args, ImagePlus im){
         this.im = im;
@@ -21,9 +21,9 @@ public class filter implements PlugInFilter {
         int N = ip.getHeight();
 
         double [][] H = {
-                        {0.075, 0.125, 0.075},
-                        {0.125, 0.200, 0.125},
-                        {0.075, 0.125, 0.075}};
+                        {0.100, 0.125, 0.100},
+                        {0.125, 0.100, 0.125},
+                        {0.100, 0.125, 0.100}};
 
         ImageProcessor copy = ip.duplicate();
 
