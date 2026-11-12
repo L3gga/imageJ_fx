@@ -13,6 +13,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.paint.Paint;
+import ij.IJ;
 // IMAGEJ LIBRARIES
 import ij.ImagePlus;
 
@@ -50,8 +51,9 @@ public class ui extends Application{
         // loads and views original Image
         FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         // Hands image to filter-controller
+        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         filter = new controller();
-        filter.controller("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
+        filter.setup("",image);
         
         Image im_or = new Image(newInput);
         ImageView viewer_1 = new ImageView(im_or);
