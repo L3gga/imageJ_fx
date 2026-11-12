@@ -6,15 +6,17 @@ import ij.io.FileSaver;
 
 
 public class controller {
-    filter gauß = new filter();
+    filter gauß;
 
     public void setup_gauß(ImagePlus im){
-        
+        gauß = new filter();
         gauß.setup("",im );
         gauß.run(null);
     }
 
-    public
+    public ImagePlus setImage(){
+       return gauß.get_final_image();
+    }
 
 
     
