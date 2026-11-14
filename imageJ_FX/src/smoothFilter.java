@@ -42,7 +42,7 @@ public class smoothFilter implements PlugInFilter {
                 }
                 int q = (int)Math.round(sum);
 
-                ip.putPixel(u, q, v);
+                ip.putPixel(u, v, q);
             }
         }
     }
