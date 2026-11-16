@@ -13,8 +13,9 @@ public class controller {
         gauß = new smoothFilter();
         gauß.setup("",im );
         // ImagePlus has ImageProcessor obj, not the other way around!!
-        gauß.run(im.getProcessor());
         //gauß.grey_scale(im);
+        gauß.run(im.getProcessor());
+        
 
         
     }

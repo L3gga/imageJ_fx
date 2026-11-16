@@ -49,9 +49,9 @@ public class ui extends Application{
         );
                             
         // loads and views original Image
-        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/greeen.png");
+        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam.png");
         // Hands image to filter-controller
-        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/greeen.png");
+        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/cam.png");
         controller.setup_gauß(image);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");

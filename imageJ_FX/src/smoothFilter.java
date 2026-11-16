@@ -19,30 +19,51 @@ public class smoothFilter implements PlugInFilter {
     public void run(ImageProcessor ip){
         int M = ip.getWidth();
         int N = ip.getHeight();
+        int pix_8 = 0;
+        float pix_24 = 0;
+        int bitDepth = ip.getBitDepth();
+        System.out.println(bitDepth);
+        double coe;
 
         double [][] H = {
-                        {0.100, 0.125, 0.100},
-                        {0.125, 0.100, 0.125},
-                        {0.100, 0.125, 0.100}};
+                        {0.075, 0.125, 0.075},
+                        {0.125, 0.200, 0.125},
+                        {0.075, 0.125, 0.075}};
 
         ImageProcessor copy = ip.duplicate();
 
         for(int u = 1; u <= M; u++){
             for(int v = 1; v <= N; v++){
                 // sum for computation resukl
-                double sum = 0;
+                double red = 0;
+                double green = 0;
+                double blue = 0;
                 // Kernel loop for specifically a 3x3 Filter
                 for(int i = -1; i <= 1; i++){
                     for(int j = -1; j <= 1; j++){
-                        int pix = copy.getPixel(u + i, v + j);
-                        // has to convert the Kernel-Coordinates back to Kernel-Index
-                        double coe = H[j + 1][i + 1];
-                        sum += coe * pix;
+                        if(bitDepth >= 8){
+                            pix_8 = copy.getPixel(u + i, v + j);
+                            coe = H[j + 1][i + 1];
+                            red =  red + coe * ((pix_8 >> 16) & 0xff);
+                            green =  green + coe * ((pix_8 >> 8) & 0xff);
+                            blue = blue + coe * (pix_8 & 0xff);
+                            
+                        }
+                       
+                     
                     }
                 }
-                int q = (int)Math.round(sum);
+                Math.round(red);
+                Math.round(green);
+                Math.round(blue);
 
-                ip.putPixel(u, v, q);
+                int q = ((int)red << 16) | ((int)green << 8) | (int)blue;
+
+                if(bitDepth >= 8){
+                    ip.putPixel(u, v, q);
+                }//else ip.putPixel(u, v, q);
+
+                
             }
         }
     }
