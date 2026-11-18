@@ -50,9 +50,9 @@ public class ui extends Application{
         );
                             
         // loads and views original Image
-        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
+        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
         // Hands image to filter-controller
-        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
+        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
         controller.setup_inverter(image);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
