@@ -3,11 +3,14 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 // JAVAFX LIBRARIES
 import javafx.application.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.layout.*;
@@ -36,6 +39,21 @@ public class ui extends Application{
         root.setStyle("-fx-background-color : #303030");
         var windows = new HBox();
 
+        // implementiert DropDown-Menu
+        ObservableList<String> options = 
+                               FXCollections.observableArrayList(
+                    "3x3",
+                              "5x5",
+                              "7x7",
+                              "9x9"
+        );
+        final ComboBox dropdown = new ComboBox(options);
+        dropdown.setValue("3x3");
+        dropdown.setStyle("-fx-background-color : #7a5e84; -fx-border-color : #000000");
+        
+        VBox listContainer = new VBox(dropdown);
+        listContainer.setAlignment(Pos.TOP_LEFT);
+
         // arguments for Borderstrok-Object
         CornerRadii rad_im = new CornerRadii(2.5);
         BorderWidths wiidth = new BorderWidths(4);
@@ -53,7 +71,7 @@ public class ui extends Application{
         FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
         // Hands image to filter-controller
         ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
-        controller.setup_inverter(image);
+        controller.setup_smooth(image);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
 
@@ -107,12 +125,16 @@ public class ui extends Application{
         viewer_2.fitHeightProperty().bind(container_2.heightProperty().subtract(imageInsets_2.getTop() + imageInsets_2.getBottom()));
         viewer_2.fitWidthProperty().bind(container_2.widthProperty().subtract(imageInsets_2.getLeft() + imageInsets_2.getRight()));
         
+
+
+        
+
         
          // defines stackPanes children
-       
         root.add(container_1, 0, 1, 4,2);
         root.add(container_2, 6, 1, 4, 2);
-        //root.setGridLinesVisible(true);
+        root.add(listContainer, 5, 1);
+        root.setGridLinesVisible(true);
         GridPane.setHgrow(container_1, Priority.ALWAYS);
         GridPane.setVgrow(container_1, Priority.ALWAYS);
 

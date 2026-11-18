@@ -12,10 +12,10 @@ public class controller {
     boolean smooth_check;
     boolean inverter_check;
 
-    public void setup_smooth(ImagePlus im){
+    public void setup_smooth(ImagePlus im, String paramerters){
         smooth = new smoothFilter();
         smooth.setup("",im );
-        // ImagePlus has ImageProcessor obj, not the other way around!!
+        smooth.setParamerters(paramerters);
         //gauß.grey_scale(im);
         smooth.run(im.getProcessor());
 
