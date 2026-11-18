@@ -50,7 +50,7 @@ public class ui extends Application{
         final ComboBox dropdown = new ComboBox(options);
         dropdown.setValue("3x3");
         dropdown.setStyle("-fx-background-color : #7a5e84; -fx-border-color : #000000");
-        
+        String val = (String)dropdown.getValue();
         VBox listContainer = new VBox(dropdown);
         listContainer.setAlignment(Pos.TOP_LEFT);
 
@@ -71,7 +71,7 @@ public class ui extends Application{
         FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
         // Hands image to filter-controller
         ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
-        controller.setup_smooth(image);
+        controller.setup_smooth(image, val);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
 
