@@ -39,20 +39,21 @@ public class ui extends Application{
         // arguments for Borderstrok-Object
         CornerRadii rad_im = new CornerRadii(2.5);
         BorderWidths wiidth = new BorderWidths(4);
+        Color grimm_purple = new Color(188, 84, 255);
 
         // defines the image-border (is reused several times!!)
         BorderStroke strokes = new BorderStroke (
-                                Paint.valueOf("green"),
+                                Paint.valueOf("darkorchid"),
                                 BorderStrokeStyle.SOLID,
                                 rad_im,
                                 wiidth
         );
                             
         // loads and views original Image
-        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam.png");
+        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
         // Hands image to filter-controller
-        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/cam.png");
-        controller.setup_gauß(image);
+        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
+        controller.setup_inverter(image);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
 

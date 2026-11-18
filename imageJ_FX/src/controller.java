@@ -7,23 +7,40 @@ import ij.io.FileSaver;
 
 
 public class controller {
-    smoothFilter gauß;
+    smoothFilter smooth;
+    inverter inv;
+    boolean smooth_check;
+    boolean inverter_check;
 
-    public void setup_gauß(ImagePlus im){
-        gauß = new smoothFilter();
-        gauß.setup("",im );
+    public void setup_smooth(ImagePlus im){
+        smooth = new smoothFilter();
+        smooth.setup("",im );
         // ImagePlus has ImageProcessor obj, not the other way around!!
         //gauß.grey_scale(im);
-        gauß.run(im.getProcessor());
-        
+        smooth.run(im.getProcessor());
 
-        
+        smooth_check = true;
+        inverter_check = false;
+    }
+
+    public void setup_inverter(ImagePlus im){
+        inv = new inverter();
+        inv.setup("", im);
+        inv.run(im.getProcessor());
+
+        smooth_check = false;
+        inverter_check = true;
     }
 
     public ImagePlus setImage(){
         System.out.println("RETURNED AN IMAGE");
-        return gauß.get_final_image();
-       
+        ImagePlus temp;
+        if(smooth_check){
+            temp =  smooth.get_final_image();
+        }
+        else temp =  inv.get_final_image();
+
+        return temp;
     }
 
 
