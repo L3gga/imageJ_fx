@@ -69,9 +69,9 @@ public class ui extends Application{
         );
                             
         // loads and views original Image
-        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
+        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         // Hands image to filter-controller
-        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
+        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
         controller.setup_smooth(image, val);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
@@ -101,8 +101,7 @@ public class ui extends Application{
             root.getRowConstraints().add(temp);
         }
 
-         // IMAGEVIEWER_1 configurations
-       
+        // IMAGEVIEWER_1 configurations
         viewer_1.setSmooth(true);
         VBox container_1 = new VBox(viewer_1);
         container_1.setBorder(new Border(strokes));
@@ -149,7 +148,8 @@ public class ui extends Application{
 
     public void refresh(ImagePlus im, String para, ImageView viwer_proc ){
         try{
-            controller.setup_smooth(im, para);
+            // creates a new intstance of smoothFIlter
+            controller.setup_smooth(im, para);  
             IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
             FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
             Image temp = new Image(procImage);
