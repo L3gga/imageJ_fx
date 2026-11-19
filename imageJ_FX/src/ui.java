@@ -49,7 +49,8 @@ public class ui extends Application{
         );
         final ComboBox dropdown = new ComboBox(options);
         dropdown.setValue("3x3");
-        dropdown.setStyle("-fx-background-color : #7a5e84; -fx-border-color : #000000");
+        dropdown.setStyle( "-fx-background-color : #7a5e84;" +
+                           "-fx-border-color : #000000");
         String val = (String)dropdown.getValue();
         VBox listContainer = new VBox(dropdown);
         listContainer.setAlignment(Pos.TOP_LEFT);
@@ -68,12 +69,13 @@ public class ui extends Application{
         );
                             
         // loads and views original Image
-        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
+        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
         // Hands image to filter-controller
-        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/black_hole.png");
+        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/purple_grimm.png");
         controller.setup_smooth(image, val);
         IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
         FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
+        
 
 
         Image im_or = new Image(newInput);
@@ -125,16 +127,12 @@ public class ui extends Application{
         viewer_2.fitHeightProperty().bind(container_2.heightProperty().subtract(imageInsets_2.getTop() + imageInsets_2.getBottom()));
         viewer_2.fitWidthProperty().bind(container_2.widthProperty().subtract(imageInsets_2.getLeft() + imageInsets_2.getRight()));
         
-
-
-        
-
         
          // defines stackPanes children
         root.add(container_1, 0, 1, 4,2);
         root.add(container_2, 6, 1, 4, 2);
         root.add(listContainer, 5, 1);
-        root.setGridLinesVisible(true);
+        //root.setGridLinesVisible(true);
         GridPane.setHgrow(container_1, Priority.ALWAYS);
         GridPane.setVgrow(container_1, Priority.ALWAYS);
 
@@ -144,7 +142,27 @@ public class ui extends Application{
         primaryStage.setScene(scene);
         primaryStage.show();
         primaryStage.setMaximized(true);
+
+        // defines EVENTS to make GUI dynamic/interactable
+        dropdown.setOnAction((event) -> refresh(image, (String)dropdown.getValue(),viewer_2));;
     }
 
+    public void refresh(ImagePlus im, String para, ImageView viwer_proc ){
+        try{
+            controller.setup_smooth(im, para);
+            IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
+            FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
+            Image temp = new Image(procImage);
+            viwer_proc.setImage(temp);
+        } catch (FileNotFoundException ex) {
+            System.out.println("FILE IS NON-EXISTENT");
+            }
+        System.out.println("REFRESHED");   
 
+        }
 }
+
+
+
+
+
