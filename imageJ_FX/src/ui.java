@@ -69,12 +69,12 @@ public class ui extends Application{
         );
                             
         // loads and views original Image
-        FileInputStream newInput = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
+        FileInputStream newInput = new FileInputStream("/home/luca/Projects/imageJ_fx/imageJ_FX/resources/voener.png");
         // Hands image to filter-controller
-        ImagePlus image = IJ.openImage("/home/lugga/Documents/proj/imageJ_FX/resources/voener.png");
+        ImagePlus image = IJ.openImage("/home/luca/Projects/imageJ_fx/imageJ_FX/resources/voener.png");
         controller.setup_smooth(image, val);
-        IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
-        FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
+        IJ.saveAs(controller.setImage(), "PNG", "/home/luca/Projects/imageJ_fx/imageJ_FX/resources/cam_proc.png");
+        FileInputStream procImage = new FileInputStream("/home/luca/Projects/imageJ_fx/imageJ_FX/resources/cam_proc.png");
         
 
 
@@ -150,8 +150,8 @@ public class ui extends Application{
         try{
             // creates a new intstance of smoothFIlter
             controller.setup_smooth(im, para);  
-            IJ.saveAs(controller.setImage(), "PNG", "/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
-            FileInputStream procImage = new FileInputStream("/home/lugga/Documents/proj/imageJ_FX/resources/cam_proc.png");
+            IJ.saveAs(controller.setImage(), "PNG", "/home/luca/Projects/imageJ_fx/imageJ_FX/resources/cam_proc.png");
+            FileInputStream procImage = new FileInputStream("/home/luca/Projects/imageJ_fx/imageJ_FX/resources/cam_proc.png");
             Image temp = new Image(procImage);
             viwer_proc.setImage(temp);
         } catch (FileNotFoundException ex) {
