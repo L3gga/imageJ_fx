@@ -4,13 +4,15 @@ import ij.process.ImageConverter;
 import ij.process.ImageProcessor;
 import javafx.scene.image.Image;
 import ij.io.FileSaver;
-
+import filterOps.smoothFilter;
+import filterOps.inverter;
 
 public class controller {
     smoothFilter smooth;
     inverter inv;
     boolean smooth_check;
     boolean inverter_check;
+    
 
     public void setup_smooth(ImagePlus im, String paramerters){
         smooth = new smoothFilter();
